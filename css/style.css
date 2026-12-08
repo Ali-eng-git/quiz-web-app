@@ -1,0 +1,537 @@
+/* style.css */
+
+/* ===== GOOGLE FONTS ===== */
+/* Add this line in <head>, not here: */
+/* <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Commissioner:wght@500;600&display=swap" rel="stylesheet"> */
+
+/* ===== 1. VARIABLES ===== */
+:root {
+  /* colors */
+  --color-bg: #fff8e7;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f3ecd8;
+  --color-text: #000000;
+  --color-text-muted: #27241d;
+  --color-outline: #000000;
+
+  --color-primary: #ffe500; /* yellow - CTAs, selected state */
+  --color-secondary: #ff5e5b; /* coral - urgency, incorrect */
+  --color-tertiary: #4ade80; /* mint - progress, correct */
+  --color-violet: #a78bfa; /* badges, secondary highlights */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-neutral: #e4dec9;
+
+  /* typography */
+  --font-display: "Red Hat Display", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+
+  /* type scale (desktop) */
+  --fs-display-xl: 64px;
+  --fs-display-lg: 44px;
+  --fs-headline-lg: 28px;
+  --fs-headline-md: 22px;
+  --fs-title-md: 18px;
+  --fs-body-lg: 18px;
+  --fs-body-md: 16px;
+  --fs-body-sm: 14px;
+  --fs-label-lg: 16px;
+  --fs-label-sm: 13px;
+
+  /* spacing - 8px base grid */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+  --page-margin: 24px;
+
+  /* borders, shadows, radius */
+  --border-thick: 3px solid var(--color-outline);
+  --shadow-sm: 4px 4px 0px var(--color-outline);
+  --shadow-lg: 6px 6px 0px var(--color-outline);
+  --shadow-pressed: 2px 2px 0px var(--color-outline);
+  --shadow-flat: 0px 0px 0px var(--color-outline);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* motion */
+  --press-duration: 120ms;
+  --press-ease: ease-out;
+}
+
+/* ===== 2. RESET / BASE ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  font-weight: 500;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums; /* numbers never jitter */
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  width: 100%;
+  border-bottom: var(--border-thick);
+  background: var(--color-surface-card);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-md); /* py-gutter-md = 16px */
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-text);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--color-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-status {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-sm);
+  padding: 4px 14px; /* py-1 px-3 */
+  border-radius: var(--radius-full);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--color-outline);
+}
+.icon-bolt {
+  width: 24px;
+  height: 24px;
+  color: var(--color-text); /* uses currentColor, so it inherits this */
+  flex-shrink: 0;
+}
+/* hero  */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 480px;
+  text-align: center;
+  padding-top: var(--space-section);
+  gap: var(--space-lg);
+}
+
+/* ===== 3. TYPOGRAPHY ===== */
+.typography-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-xl);
+  line-height: 68px;
+  letter-spacing: -1.5px;
+}
+
+.typography-display--lg {
+  font-size: var(--fs-display-lg);
+  line-height: 48px;
+  letter-spacing: -1px;
+}
+
+.typography-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-headline-lg);
+  line-height: 34px;
+}
+
+.typography-headline--md {
+  font-size: var(--fs-headline-md);
+  line-height: 28px;
+}
+
+.typography-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  font-weight: 500;
+}
+
+.typography-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-lg);
+  letter-spacing: 0.25px;
+  text-transform: none;
+}
+
+/* ===== 4. LAYOUT ===== */
+.container {
+  max-width: 896px; /* max-w-4xl */
+  margin-inline: auto;
+  padding: var(--page-margin);
+}
+
+.screen {
+  min-height: 150vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+}
+
+/* ===== 5. CARD ===== */
+.card-grid {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-xl);
+  justify-content: center;
+  align-items: stretch;
+}
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: var(--border-thick);
+  background: var(--icon-bg, var(--color-primary));
+}
+.card-elevated {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-lg);
+  background: var(--color-card, var(--color-surface-card));
+}
+
+.card-action {
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-lg);
+  transform: rotate(var(--card-rotate, 1deg));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: var(--color-card, var(--color-surface-card));
+}
+
+.card-interactive {
+  background: var(--color-surface-card);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-md);
+  min-height: 52px;
+  cursor: pointer;
+  transition:
+    transform var(--press-duration) var(--press-ease),
+    box-shadow var(--press-duration) var(--press-ease),
+    background-color var(--press-duration) var(--press-ease);
+}
+
+.card-interactive:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.card-interactive:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-flat);
+}
+
+.card-interactive--selected {
+  background: var(--color-primary);
+}
+
+.card-interactive--correct {
+  background: var(--color-tertiary);
+}
+
+.card-interactive--incorrect {
+  background: var(--color-secondary);
+}
+
+/* ===== 6. BUTTON ===== */
+.button-primary {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-lg);
+  min-height: 52px;
+  padding: var(--space-sm) var(--space-xl);
+  background: var(--color-primary);
+  color: var(--color-text);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition:
+    transform var(--press-duration) var(--press-ease),
+    box-shadow var(--press-duration) var(--press-ease);
+}
+
+.button-primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.button-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-flat);
+}
+
+.button-primary:disabled {
+  background: var(--color-neutral);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== 7. BADGE ===== */
+.badge-numeric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border: var(--border-thick);
+  border-radius: var(--radius-full);
+  background: var(--color-violet);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-sm);
+}
+
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-thick);
+  border-radius: var(--radius-full);
+  background: var(--color-violet);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-sm);
+}
+
+/* ===== 8. TIMER URGENCY STATE ===== */
+.timer--urgent {
+  background: var(--color-secondary);
+  animation: pulse 1000ms infinite;
+}
+
+/* ===== QUIZ SCREEN TOP BAR ===== */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.quiz-topbar__counter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-headline-md);
+}
+
+.timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 4px var(--space-md);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.timer-badge .icon-clock {
+  width: 18px;
+  height: 18px;
+}
+
+/* question topic badge - reuses badge-dot but on violet, no icon */
+.question-topic {
+  width: fit-content;
+}
+
+/* ===== ANSWER OPTIONS ===== */
+.options-list {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-md);
+  text-align: left;
+  background: var(--color-surface-card);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  cursor: pointer;
+  transition: transform var(--press-duration) var(--press-ease),
+              box-shadow var(--press-duration) var(--press-ease),
+              background-color var(--press-duration) var(--press-ease);
+}
+
+.option-card:hover {
+  background: var(--color-surface-muted);
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.option-card--selected {
+  background: var(--color-primary);
+  font-weight: 700;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--border-thick);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-lg);
+}
+
+.option-card--selected .option-letter {
+  background: var(--color-surface-card);
+}
+
+/* ===== BOTTOM NAV ===== */
+.quiz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-lg);
+  min-height: 52px;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-surface-card);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--press-duration) var(--press-ease),
+              box-shadow var(--press-duration) var(--press-ease);
+}
+
+.button-secondary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.button-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-primary--finish {
+  background: var(--color-tertiary);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ===== 9. PROGRESS BAR ===== */
+.progress-track {
+  width: 100%;
+  height: 16px;
+  background: var(--color-neutral);
+  border: var(--border-thick);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-tertiary);
+  transition: width 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ===== 10. RESPONSIVE (mobile: 390px reference) ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  .typography-display {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -0.75px;
+  }
+
+  .typography-display--lg {
+    font-size: 30px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+}
+
+@media (max-width: 770px) {
+  .card-grid {
+    flex-direction: column;
+  }
+}
