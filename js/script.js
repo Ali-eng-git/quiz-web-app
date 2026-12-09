@@ -1,68 +1,138 @@
 // script.js
 
-// 1. STATE - the single source of truth
+// 1. STATE
 const state = {
+  quizQuestions: [],   // the random 10 picked for this attempt
   currentQuestion: 0,
-  score: 0,
-  answers: [],        // stores user's chosen index per question, or null
-  timeLeft: 300,       // seconds
+  answers: [],
+  timeLeft: 300,
   timerId: null
 };
 
-// 2. DOM REFERENCES - grab elements once, reuse them
+// 2. DOM REFERENCES
 const screens = {
   start: document.getElementById("start-screen"),
   quiz: document.getElementById("quiz-screen"),
   results: document.getElementById("results-screen")
 };
 
-const startBtn = document.getElementById("start-btn");
+const startBtn = document.getElementById("start-button");
 const questionText = document.getElementById("question-text");
+const questionTopic = document.getElementById("question-topic");
 const optionsList = document.getElementById("options-list");
-const progressText = document.getElementById("progress-text");
+const progressText = document.getElementById("question-counter");
+const progressFill = document.getElementById("progress-fill");
 const timerDisplay = document.getElementById("timer-display");
-const nextBtn = document.getElementById("next-btn");
-const restartBtn = document.getElementById("restart-btn");
+const nextBtn = document.getElementById("btn-next");
+const nextBtnLabel = document.getElementById("btn-next-label");
+const prevBtn = document.getElementById("btn-prev");
+const restartBtn = document.getElementById("restart-button");
 
-// 3. SCREEN SWITCHING
-function showScreen(name) {
-  Object.values(screens).forEach(s => s.hidden = true);
-  screens[name].hidden = false;
+const statusBadge = document.getElementById("status-badge")
+
+const QUESTIONS_PER_ROUND = 2;
+const ROUND_TIME_SECONDS = 300;
+
+// 3. HELPERS: shuffle + pick random subset (Fisher-Yates)
+function shuffleArray(array) {
+  const result = [...array]; // don't mutate the original bank
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 }
 
-// 4. RENDER FUNCTIONS - read state, update the DOM
-function renderQuestion() {
-  const q = quizQuestions[state.currentQuestion];
-  questionText.textContent = q.question;
-  progressText.textContent = `Question ${state.currentQuestion + 1} of ${quizQuestions.length}`;
+function getRandomQuestions(bank, count) {
+  return shuffleArray(bank).slice(0, count);
+}
 
-  optionsList.innerHTML = ""; // clear old options
+// 4. SCREEN SWITCHING
+function showScreen(name) {
+  const current = Object.values(screens).find(s => !s.hidden);
+  const next = screens[name];
+
+  if (current === next) return; // already showing it, do nothing
+
+  // fade the current screen out first (if one is showing)
+  if (current) {
+    current.classList.add("screen--hidden");
+    setTimeout(() => {
+      current.hidden = true;
+      current.classList.remove("screen--hidden");
+      revealNext();
+    }, 250); // matches the CSS transition duration
+  } else {
+    revealNext();
+  }
+
+  function revealNext() {
+    next.hidden = false;
+    next.classList.add("screen--hidden"); // start invisible
+    // force the browser to register the starting state before transitioning
+    requestAnimationFrame(() => {
+      next.classList.remove("screen--hidden");
+    });
+  }
+}
+
+// 5. RENDER: QUESTION
+function renderQuestion() {
+  const q = state.quizQuestions[state.currentQuestion];
+  const total = state.quizQuestions.length;
+
+  questionText.textContent = q.question;
+  questionTopic.textContent = q.category;
+  progressText.textContent = `Question ${state.currentQuestion + 1} of ${total}`;
+  progressFill.style.width = `${((state.currentQuestion + 1) / total) * 100}%`;
+
+  optionsList.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
   q.options.forEach((optionText, index) => {
-    const li = document.createElement("li");
     const btn = document.createElement("button");
-    btn.textContent = optionText;
-    btn.className = "option-btn";
+    btn.type = "button";
+    btn.className = "option-card";
+    btn.dataset.index = index;
+
+    const letter = document.createElement("span");
+    letter.className = "option-letter";
+    letter.textContent = letters[index];
+
+    const text = document.createElement("span");
+    text.className = "option-text";
+    text.textContent = optionText;
+
+    btn.append(letter, text);
+
     if (state.answers[state.currentQuestion] === index) {
-      btn.classList.add("selected");
+      btn.classList.add("option-card--selected");
     }
+
     btn.addEventListener("click", () => selectAnswer(index));
-    li.appendChild(btn);
-    optionsList.appendChild(li);
+    optionsList.appendChild(btn);
   });
+
+  // previous/next button state
+  prevBtn.disabled = state.currentQuestion === 0;
+
+  const isLastQuestion = state.currentQuestion === total - 1;
+  nextBtnLabel.textContent = isLastQuestion ? "Finish" : "Next";
+  nextBtn.classList.toggle("button-primary--finish", isLastQuestion);
 }
 
 function selectAnswer(index) {
   state.answers[state.currentQuestion] = index;
-  renderQuestion(); // redraw to show the "selected" state
+  renderQuestion();
 }
 
+// 6. TIMER
 function renderTimer() {
   const minutes = Math.floor(state.timeLeft / 60).toString().padStart(2, "0");
   const seconds = (state.timeLeft % 60).toString().padStart(2, "0");
   timerDisplay.textContent = `${minutes}:${seconds}`;
 }
 
-// 5. TIMER LOGIC
 function startTimer() {
   state.timerId = setInterval(() => {
     state.timeLeft--;
@@ -74,9 +144,9 @@ function startTimer() {
   }, 1000);
 }
 
-// 6. NAVIGATION
+// 7. NAVIGATION
 function goNext() {
-  if (state.currentQuestion < quizQuestions.length - 1) {
+  if (state.currentQuestion < state.quizQuestions.length - 1) {
     state.currentQuestion++;
     renderQuestion();
   } else {
@@ -84,12 +154,19 @@ function goNext() {
   }
 }
 
-// 7. SCORING
+function goBack() {
+  if (state.currentQuestion > 0) {
+    state.currentQuestion--;
+    renderQuestion();
+  }
+}
+
+// 8. SCORING + RESULTS
 function finishQuiz() {
   clearInterval(state.timerId);
-  let correct = 0, incorrect = 0, unanswered = 0;
 
-  quizQuestions.forEach((q, i) => {
+  let correct = 0, incorrect = 0, unanswered = 0;
+  state.quizQuestions.forEach((q, i) => {
     const given = state.answers[i];
     if (given === undefined || given === null) unanswered++;
     else if (given === q.correctIndex) correct++;
@@ -101,33 +178,83 @@ function finishQuiz() {
 }
 
 function renderResults(correct, incorrect, unanswered) {
-  const percentage = Math.round((correct / quizQuestions.length) * 100);
+  const total = state.quizQuestions.length;
+  const percentage = Math.round((correct / total) * 100);
+
   document.getElementById("score-percent").textContent = `${percentage}%`;
+  document.getElementById("stat-total").textContent = total;
   document.getElementById("stat-correct").textContent = correct;
   document.getElementById("stat-incorrect").textContent = incorrect;
   document.getElementById("stat-unanswered").textContent = unanswered;
+
+  const minutes = Math.floor(state.timeLeft / 60).toString().padStart(2, "0");
+  const seconds = (state.timeLeft % 60).toString().padStart(2, "0");
+  document.getElementById("time-remaining").textContent = `${minutes}:${seconds}`;
+
+  renderAnswerSummary();
 }
 
-// 8. RESET
-function resetQuiz() {
+function renderAnswerSummary() {
+  const container = document.getElementById("answer-summary");
+  container.innerHTML = "";
+
+  state.quizQuestions.forEach((q, i) => {
+    const given = state.answers[i];
+    let status, answerLabel, iconPath;
+
+    if (given === undefined || given === null) {
+      status = "unanswered";
+      answerLabel = "Unanswered";
+      iconPath = "M19,13H5V11H19V13Z"; // dash icon
+    } else if (given === q.correctIndex) {
+      status = "correct";
+      answerLabel = q.options[q.correctIndex];
+      iconPath = "M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41-1.41L9,16.17z"; // check icon
+    } else {
+      status = "incorrect";
+      answerLabel = `Correct: ${q.options[q.correctIndex]}`;
+      iconPath = "M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z"; // x icon
+    }
+
+    const row = document.createElement("div");
+    row.className = "answer-row";
+
+    row.innerHTML = `
+      <div class="answer-row__left">
+        <span class="answer-row__icon answer-row__icon--${status}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="${iconPath}"/>
+          </svg>
+        </span>
+        <span class="answer-row__question">${i + 1}. ${q.question}</span>
+      </div>
+      <span class="answer-row__answer${status === "incorrect" ? " answer-row__answer--wrong" : ""}">${answerLabel}</span>
+    `;
+
+    container.appendChild(row);
+  });
+}
+
+// 9. RESET / START
+function startQuiz() {
+  
+  state.quizQuestions = getRandomQuestions(questionBank, QUESTIONS_PER_ROUND);
   state.currentQuestion = 0;
-  state.score = 0;
   state.answers = [];
-  state.timeLeft = 300;
+  state.timeLeft = ROUND_TIME_SECONDS;
   clearInterval(state.timerId);
-}
 
-// 9. EVENT WIRING - the entry point
-startBtn.addEventListener("click", () => {
-  resetQuiz();
   showScreen("quiz");
   renderQuestion();
   renderTimer();
   startTimer();
-});
+}
 
+// 10. EVENT WIRING
+startBtn.addEventListener("click", startQuiz);
 nextBtn.addEventListener("click", goNext);
+prevBtn.addEventListener("click", goBack);
 restartBtn.addEventListener("click", () => {
-  resetQuiz();
+  clearInterval(state.timerId);
   showScreen("start");
 });

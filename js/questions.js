@@ -1,14 +1,123 @@
-// questions.js
-const quizQuestions = [
-  {
-    question: "Which HTML tag is used to define an unordered list?",
-    options: ["<ol>", "<ul>", "<li>", "<list>"],
-    correctIndex: 1
-  },
-  {
-    question: "Which CSS property controls text size?",
-    options: ["font-weight", "text-style", "font-size", "text-size"],
-    correctIndex: 2
-  }
-  // add the rest here
+// questionBank.js
+// This is the full pool. The quiz picks a random 10 from here each attempt.
+const questionBank = [
+  // ---- Geography ----
+  { category: "Geography", question: "Which is the longest river in the world?", options: ["Nile", "Amazon", "Yangtze", "Mississippi"], correctIndex: 0 },
+  { category: "Geography", question: "Which country has the most natural lakes?", options: ["Canada", "Russia", "USA", "Finland"], correctIndex: 0 },
+  { category: "Geography", question: "What is the smallest country in the world by area?", options: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], correctIndex: 1 },
+  { category: "Geography", question: "Which desert is the largest in the world?", options: ["Sahara", "Gobi", "Arabian", "Antarctic"], correctIndex: 3 },
+  { category: "Geography", question: "Mount Kilimanjaro is located in which country?", options: ["Kenya", "Tanzania", "Uganda", "Ethiopia"], correctIndex: 1 },
+  { category: "Geography", question: "Which continent is the Sahara Desert located on?", options: ["Asia", "Africa", "Australia", "South America"], correctIndex: 1 },
+  { category: "Geography", question: "What is the capital of Australia?", options: ["Sydney", "Melbourne", "Canberra", "Perth"], correctIndex: 2 },
+  { category: "Geography", question: "Which country has the most time zones?", options: ["Russia", "USA", "France", "China"], correctIndex: 2 },
+  { category: "Geography", question: "The Great Barrier Reef is located off the coast of which country?", options: ["Brazil", "Australia", "Mexico", "Philippines"], correctIndex: 1 },
+  { category: "Geography", question: "Which strait separates Asia and North America?", options: ["Bering Strait", "Strait of Gibraltar", "Strait of Hormuz", "Bosphorus"], correctIndex: 0 },
+
+  // ---- Pop Culture ----
+  { category: "Pop Culture", question: "Which studio released the animated film Spirited Away?", options: ["Pixar", "Studio Ghibli", "DreamWorks", "Laika"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Who played Iron Man in the Marvel Cinematic Universe?", options: ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"], correctIndex: 2 },
+  { category: "Pop Culture", question: "Which streaming platform produced 'Stranger Things'?", options: ["Hulu", "Netflix", "Amazon Prime", "Disney+"], correctIndex: 1 },
+  { category: "Pop Culture", question: "What is the highest-grossing film of all time (unadjusted)?", options: ["Avatar", "Avengers: Endgame", "Titanic", "Star Wars"], correctIndex: 0 },
+  { category: "Pop Culture", question: "Which platform popularized the short-form vertical video format?", options: ["TikTok", "Twitter", "LinkedIn", "Snapchat"], correctIndex: 0 },
+  { category: "Pop Culture", question: "Who is known as the 'King of Pop'?", options: ["Elvis Presley", "Michael Jackson", "Prince", "Freddie Mercury"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Which fictional city does Batman protect?", options: ["Metropolis", "Gotham City", "Central City", "Star City"], correctIndex: 1 },
+  { category: "Pop Culture", question: "What is the name of the coffee shop in the TV show 'Friends'?", options: ["Central Perk", "Cheers", "The Grind", "Java House"], correctIndex: 0 },
+  { category: "Pop Culture", question: "Which video game franchise features a character named Link?", options: ["Final Fantasy", "The Legend of Zelda", "Pokemon", "Mario"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Which band released the album 'Abbey Road'?", options: ["The Rolling Stones", "The Beatles", "Pink Floyd", "Queen"], correctIndex: 1 },
+
+  // ---- Space & Science ----
+  { category: "Space & Science", question: "Which planet in our solar system currently has the most confirmed moons?", options: ["Jupiter", "Saturn", "Uranus", "Neptune"], correctIndex: 1 },
+  { category: "Space & Science", question: "What gas do plants primarily absorb for photosynthesis?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correctIndex: 1 },
+  { category: "Space & Science", question: "What is the closest star to Earth (besides the Sun)?", options: ["Proxima Centauri", "Sirius", "Betelgeuse", "Alpha Centauri A"], correctIndex: 0 },
+  { category: "Space & Science", question: "What is the chemical symbol for gold?", options: ["Ag", "Au", "Gd", "Go"], correctIndex: 1 },
+  { category: "Space & Science", question: "How many bones are in the adult human body?", options: ["196", "206", "216", "226"], correctIndex: 1 },
+  { category: "Space & Science", question: "What force keeps planets in orbit around the Sun?", options: ["Magnetism", "Gravity", "Friction", "Nuclear force"], correctIndex: 1 },
+  { category: "Space & Science", question: "What is the largest planet in our solar system?", options: ["Earth", "Saturn", "Jupiter", "Neptune"], correctIndex: 2 },
+  { category: "Space & Science", question: "What galaxy contains our solar system?", options: ["Andromeda", "Milky Way", "Triangulum", "Whirlpool"], correctIndex: 1 },
+  { category: "Space & Science", question: "What is the boiling point of water at sea level in Celsius?", options: ["90", "100", "110", "120"], correctIndex: 1 },
+  { category: "Space & Science", question: "Which element has the atomic number 1?", options: ["Helium", "Hydrogen", "Lithium", "Carbon"], correctIndex: 1 },
+
+  // ---- Technology ----
+  { category: "Technology", question: "What does HTTP stand for on the web?", options: ["HyperText Transfer Protocol", "High Transmission Text Path", "Host Transport Terminal Port", "Hyperlink Tracking Tool"], correctIndex: 0 },
+  { category: "Technology", question: "Who co-founded Apple Inc. alongside Steve Jobs?", options: ["Bill Gates", "Steve Wozniak", "Jeff Bezos", "Elon Musk"], correctIndex: 1 },
+  { category: "Technology", question: "What does 'CPU' stand for?", options: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Core Processing Utility"], correctIndex: 1 },
+  { category: "Technology", question: "Which company developed the JavaScript programming language?", options: ["Microsoft", "Netscape", "Google", "Apple"], correctIndex: 1 },
+  { category: "Technology", question: "What does 'URL' stand for?", options: ["Uniform Resource Locator", "Universal Reference Link", "Unique Resource Location", "United Resource Locator"], correctIndex: 0 },
+  { category: "Technology", question: "Which company created the Android operating system?", options: ["Apple", "Google", "Microsoft", "Samsung"], correctIndex: 1 },
+  { category: "Technology", question: "What does 'RAM' stand for?", options: ["Random Access Memory", "Read Access Memory", "Rapid Access Module", "Random Allocation Memory"], correctIndex: 0 },
+  { category: "Technology", question: "Which markup language is used to structure web pages?", options: ["CSS", "HTML", "JSON", "SQL"], correctIndex: 1 },
+  { category: "Technology", question: "What year was the first iPhone released?", options: ["2005", "2007", "2009", "2010"], correctIndex: 1 },
+  { category: "Technology", question: "Which company owns the GitHub platform?", options: ["Google", "Microsoft", "Amazon", "IBM"], correctIndex: 1 },
+
+  // ---- Food & Drink ----
+  { category: "Food & Drink", question: "Which country is the origin of the pastry known as a croissant?", options: ["France", "Austria", "Belgium", "Switzerland"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Sushi originated in which country?", options: ["China", "Japan", "Korea", "Thailand"], correctIndex: 1 },
+  { category: "Food & Drink", question: "What is the main ingredient in traditional hummus?", options: ["Lentils", "Chickpeas", "Black beans", "Peas"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which spice is derived from the Crocus flower?", options: ["Saffron", "Turmeric", "Paprika", "Cinnamon"], correctIndex: 0 },
+  { category: "Food & Drink", question: "Baklava is traditionally made with which pastry?", options: ["Puff pastry and honey", "Phyllo dough and nuts", "Shortcrust and cream", "Choux pastry and chocolate"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which country is famous for inventing pizza Margherita?", options: ["Italy", "Greece", "Spain", "Turkey"], correctIndex: 0 },
+  { category: "Food & Drink", question: "What is tofu made from?", options: ["Rice", "Soybeans", "Wheat", "Corn"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which fruit is used to make guacamole?", options: ["Mango", "Avocado", "Papaya", "Pineapple"], correctIndex: 1 },
+  { category: "Food & Drink", question: "What is the main alcohol in a traditional Mojito?", options: ["Vodka", "Rum", "Gin", "Tequila"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which country produces the most coffee in the world?", options: ["Colombia", "Vietnam", "Brazil", "Ethiopia"], correctIndex: 2 },
+
+  // ---- History ----
+  { category: "History", question: "In which year did the Apollo 11 mission first land humans on the Moon?", options: ["1965", "1969", "1971", "1973"], correctIndex: 1 },
+  { category: "History", question: "Who was the first President of the United States?", options: ["Thomas Jefferson", "George Washington", "John Adams", "Benjamin Franklin"], correctIndex: 1 },
+  { category: "History", question: "The Great Wall of China was primarily built to defend against which group?", options: ["Mongol and nomadic invasions", "Roman legions", "Japanese forces", "Persian armies"], correctIndex: 0 },
+  { category: "History", question: "In which year did World War II end?", options: ["1943", "1945", "1947", "1950"], correctIndex: 1 },
+  { category: "History", question: "Which ancient civilization built the pyramids of Giza?", options: ["Mesopotamians", "Egyptians", "Aztecs", "Greeks"], correctIndex: 1 },
+  { category: "History", question: "The Titanic sank in which year?", options: ["1905", "1912", "1920", "1931"], correctIndex: 1 },
+  { category: "History", question: "Who wrote the Declaration of Independence?", options: ["Benjamin Franklin", "Thomas Jefferson", "Alexander Hamilton", "James Madison"], correctIndex: 1 },
+  { category: "History", question: "Which empire was ruled by Julius Caesar?", options: ["Greek Empire", "Roman Empire", "Ottoman Empire", "Persian Empire"], correctIndex: 1 },
+  { category: "History", question: "The Berlin Wall fell in which year?", options: ["1987", "1989", "1991", "1993"], correctIndex: 1 },
+  { category: "History", question: "Which country gifted the Statue of Liberty to the United States?", options: ["United Kingdom", "France", "Spain", "Italy"], correctIndex: 1 },
+
+  // ---- Nature ----
+  { category: "Nature", question: "What is the fastest land animal in short bursts?", options: ["Pronghorn", "Cheetah", "Springbok", "Greyhound"], correctIndex: 1 },
+  { category: "Nature", question: "Which is the largest mammal on Earth?", options: ["African Elephant", "Blue Whale", "Giraffe", "Hippopotamus"], correctIndex: 1 },
+  { category: "Nature", question: "How many legs does a spider have?", options: ["6", "8", "10", "12"], correctIndex: 1 },
+  { category: "Nature", question: "What is a group of lions called?", options: ["Pack", "Pride", "Herd", "Flock"], correctIndex: 1 },
+  { category: "Nature", question: "Which bird is known for its ability to mimic human speech?", options: ["Parrot", "Eagle", "Owl", "Sparrow"], correctIndex: 0 },
+  { category: "Nature", question: "What is the tallest land animal?", options: ["Elephant", "Giraffe", "Camel", "Moose"], correctIndex: 1 },
+  { category: "Nature", question: "Which tree is known to live for thousands of years, among the oldest living organisms?", options: ["Oak", "Bristlecone Pine", "Maple", "Birch"], correctIndex: 1 },
+  { category: "Nature", question: "What do you call an animal that eats both plants and meat?", options: ["Herbivore", "Carnivore", "Omnivore", "Insectivore"], correctIndex: 2 },
+  { category: "Nature", question: "Which reptile can regrow its tail if lost?", options: ["Snake", "Lizard", "Turtle", "Crocodile"], correctIndex: 1 },
+  { category: "Nature", question: "What is the largest species of shark?", options: ["Great White", "Whale Shark", "Hammerhead", "Tiger Shark"], correctIndex: 1 },
+
+  // ---- Music ----
+  { category: "Music", question: "How many keys are on a standard full-size piano?", options: ["76", "84", "88", "92"], correctIndex: 2 },
+  { category: "Music", question: "Which instrument has 6 strings traditionally?", options: ["Violin", "Guitar", "Cello", "Harp"], correctIndex: 1 },
+  { category: "Music", question: "Who composed the 'Fifth Symphony' famous for its four-note opening motif?", options: ["Mozart", "Beethoven", "Bach", "Chopin"], correctIndex: 1 },
+  { category: "Music", question: "Which music genre originated in Jamaica?", options: ["Reggae", "Jazz", "Blues", "Country"], correctIndex: 0 },
+  { category: "Music", question: "What does 'BPM' stand for in music?", options: ["Bars Per Minute", "Beats Per Minute", "Bass Pulse Modulation", "Bar Pulse Measure"], correctIndex: 1 },
+  { category: "Music", question: "Which singer is known as the 'Queen of Soul'?", options: ["Whitney Houston", "Aretha Franklin", "Tina Turner", "Diana Ross"], correctIndex: 1 },
+  { category: "Music", question: "What family of instruments does the clarinet belong to?", options: ["Brass", "Woodwind", "Percussion", "String"], correctIndex: 1 },
+  { category: "Music", question: "Which country is credited as the birthplace of opera?", options: ["Italy", "France", "Germany", "Austria"], correctIndex: 0 },
+  { category: "Music", question: "What is the term for singing without instrumental accompaniment?", options: ["A cappella", "Falsetto", "Staccato", "Legato"], correctIndex: 0 },
+  { category: "Music", question: "Which decade is disco music most associated with?", options: ["1960s", "1970s", "1980s", "1990s"], correctIndex: 1 },
+
+  // ---- Literature ----
+  { category: "Literature", question: "Who wrote the dystopian novel 1984?", options: ["Aldous Huxley", "Ray Bradbury", "George Orwell", "H.G. Wells"], correctIndex: 2 },
+  { category: "Literature", question: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"], correctIndex: 1 },
+  { category: "Literature", question: "Which novel begins with 'Call me Ishmael'?", options: ["Moby-Dick", "The Great Gatsby", "War and Peace", "Treasure Island"], correctIndex: 0 },
+  { category: "Literature", question: "Who wrote the 'Harry Potter' series?", options: ["J.R.R. Tolkien", "J.K. Rowling", "C.S. Lewis", "Roald Dahl"], correctIndex: 1 },
+  { category: "Literature", question: "Which author wrote 'Pride and Prejudice'?", options: ["Emily Bronte", "Jane Austen", "Charlotte Bronte", "George Eliot"], correctIndex: 1 },
+  { category: "Literature", question: "What is the name of the fictional school in 'Harry Potter'?", options: ["Hogwarts", "Beauxbatons", "Durmstrang", "Ilvermorny"], correctIndex: 0 },
+  { category: "Literature", question: "Who wrote 'The Adventures of Huckleberry Finn'?", options: ["Mark Twain", "Nathaniel Hawthorne", "Herman Melville", "Edgar Allan Poe"], correctIndex: 0 },
+  { category: "Literature", question: "Which Greek poet is credited with writing 'The Odyssey'?", options: ["Sophocles", "Homer", "Euripides", "Aristotle"], correctIndex: 1 },
+  { category: "Literature", question: "What is the first book in the 'A Song of Ice and Fire' series?", options: ["A Clash of Kings", "A Game of Thrones", "A Storm of Swords", "A Feast for Crows"], correctIndex: 1 },
+  { category: "Literature", question: "Who wrote 'To Kill a Mockingbird'?", options: ["Harper Lee", "Truman Capote", "Flannery O'Connor", "Carson McCullers"], correctIndex: 0 },
+
+  // ---- Art & Design ----
+  { category: "Art & Design", question: "Which movement is famous for thick black outlines and flat primary colors?", options: ["De Stijl", "Impressionism", "Baroque", "Romanticism"], correctIndex: 0 },
+  { category: "Art & Design", question: "Who painted the Mona Lisa?", options: ["Michelangelo", "Leonardo da Vinci", "Raphael", "Donatello"], correctIndex: 1 },
+  { category: "Art & Design", question: "Which art movement is Salvador Dali most associated with?", options: ["Cubism", "Surrealism", "Impressionism", "Pop Art"], correctIndex: 1 },
+  { category: "Art & Design", question: "Who painted 'Starry Night'?", options: ["Claude Monet", "Vincent van Gogh", "Pablo Picasso", "Edgar Degas"], correctIndex: 1 },
+  { category: "Art & Design", question: "Which design principle refers to the empty space around and between elements?", options: ["Contrast", "White space", "Alignment", "Proximity"], correctIndex: 1 },
+  { category: "Art & Design", question: "In the RGB color model, what does RGB stand for?", options: ["Red Green Blue", "Red Gold Black", "Royal Grey Blue", "Red Grey Beige"], correctIndex: 0 },
+  { category: "Art & Design", question: "Which artist is known for the soup can pop art pieces?", options: ["Andy Warhol", "Roy Lichtenstein", "Keith Haring", "Jean-Michel Basquiat"], correctIndex: 0 },
+  { category: "Art & Design", question: "What is a color scheme using colors opposite each other on the color wheel called?", options: ["Analogous", "Complementary", "Monochromatic", "Triadic"], correctIndex: 1 },
+  { category: "Art & Design", question: "Which sculptor created 'David'?", options: ["Donatello", "Michelangelo", "Bernini", "Rodin"], correctIndex: 1 },
+  { category: "Art & Design", question: "Which painting technique uses thick layers of paint for texture?", options: ["Impasto", "Glazing", "Sgraffito", "Chiaroscuro"], correctIndex: 0 },
 ];
