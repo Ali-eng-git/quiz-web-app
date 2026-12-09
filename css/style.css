@@ -36,7 +36,7 @@
   --fs-body-md: 16px;
   --fs-body-sm: 14px;
   --fs-label-lg: 16px;
-  --fs-label-sm: 13px;
+  --fs-label-sm: 12px;
 
   /* spacing - 8px base grid */
   --space-xs: 4px;
@@ -138,7 +138,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-width: 480px;
+  /* max-width: 480px; */
   text-align: center;
   padding-top: var(--space-section);
   gap: var(--space-lg);
@@ -187,19 +187,25 @@ body {
 
 /* ===== 4. LAYOUT ===== */
 .container {
-  max-width: 896px; /* max-w-4xl */
+  width: 100%;             /* add this line */
+  max-width: 896px;
   margin-inline: auto;
   padding: var(--page-margin);
 }
 
 .screen {
-  min-height: 150vh;
+  min-height: 100vh;     
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;    
   gap: var(--space-xl);
 }
+
+#start-screen.screen {
+  justify-content: center;
+  align-items: center;
+}
+
 
 /* ===== 5. CARD ===== */
 .card-grid {
@@ -280,6 +286,10 @@ body {
 
 /* ===== 6. BUTTON ===== */
 .button-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--fs-label-lg);
@@ -332,12 +342,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) var(--space-xs);
   border: var(--border-thick);
   border-radius: var(--radius-full);
   background: var(--color-violet);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 500;
   font-size: var(--fs-label-sm);
 }
 
@@ -483,6 +493,149 @@ body {
 
 .button-primary--finish {
   background: var(--color-tertiary);
+}
+/* ===== SCORE BADGE ===== */
+.score-show {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.score-show .typography-display {
+  font-size: var(--fs-display-lg);
+  line-height: 48px;
+}
+
+/* alias so existing markup keeps working */
+.typography-badge {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-sm);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ===== RESULTS HERO ===== */
+.results-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+/* ===== STAT CARDS ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-surface-card);
+}
+
+.stat-card .typography-display {
+  font-size: var(--fs-display-lg);
+  line-height: 48px;
+}
+
+@media (max-width: 600px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== ANSWER SUMMARY ===== */
+.summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--border-thick);
+  padding-bottom: var(--space-sm);
+}
+
+.scrollable-content {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.answer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 14px;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.answer-row__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.answer-row__icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+}
+
+.answer-row__icon--correct { background: var(--color-tertiary); }
+.answer-row__icon--incorrect { background: var(--color-secondary); }
+.answer-row__icon--unanswered { background: var(--color-neutral); }
+
+.answer-row__question {
+  font-size: var(--fs-body-md);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.answer-row__answer {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-sm);
+  color: var(--color-text-muted);
+}
+
+.answer-row__answer--wrong {
+  color: var(--color-error);
+}
+
+.restart-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
 }
 
 @keyframes pulse {

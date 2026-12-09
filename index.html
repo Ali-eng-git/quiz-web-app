@@ -31,13 +31,12 @@
     <main>
         <!-- start screen -->
         <section id="start-screen" class="screen">
-            <div class="container">
                 <div class="hero">
                     <div class="badge-dot"
                         style="transform: rotate(-2deg);  box-shadow: 3px 3px 0px var(--color-outline);">
                         <span>
-                            <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="24px"
-                                viewBox="0 0 24 24" width="24px" fill="#currentCullor">
+                            <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="15px"
+                                viewBox="0 0 24 24" width="24px" fill="currentColor">
                                 <g>
                                     <path d="M0,0h24v24H0V0z" fill="none" />
                                 </g>
@@ -51,9 +50,9 @@
                             10 questions - 5 minutes</span>
                     </div>
                     <h1 class="typography-display">BrainRush</h1>
-                    <p class="typography-body">Ten rapid-fire questions across science, pop culture, and world trivia.
+                    <p class="typography-body" style="max-width: 500px;">Ten rapid-fire questions across science, pop culture, and world trivia.
                         Lock in your best picks before the clock hits zero.</p>
-                </div>
+                
             </div>
             <!-- cards -->
             <div class="container">
@@ -131,72 +130,196 @@
 
         <!-- question screen    -->
         <section id="quiz-screen" class="screen">
-  <div class="container">
-    <!-- top bar -->
-    <div class="quiz-topbar">
-      <span id="question-counter" class="quiz-topbar__counter">Question 1 of 10</span>
-      <span id="timer-badge" class="timer-badge">
-        <svg class="icon-clock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M9,3V1h6V3H9Zm2,11h2V8H11v6ZM8.51,21.29q-1.64-0.71-2.86-1.94T3.71,16.49T3,13T3.71,9.51T5.65,6.65Q6.88,5.43 8.51,4.71T12,4q1.55,0 2.98,0.5t2.68,1.45l1.4-1.4l1.4,1.4l-1.4,1.4Q20,8.6 20.5,10.02T21,13q0,1.85-0.71,3.49t-1.94,2.86t-2.86,1.94T12,22T8.51,21.29Zm8.44-3.34Q19,15.9 19,13T16.95,8.05T12,6T7.05,8.05T5,13t2.05,4.95T12,20t4.95-2.05ZM12,13Z" fill="currentColor"/>
-        </svg>
-        <span id="timer-display ">04:59</span>
-      </span>
-    </div>
+            <div class="container" >
+                <!-- top bar -->
+                <div class="quiz-topbar">
+                    <span id="question-counter" class="quiz-topbar__counter">Question 1 of 10</span>
+                    <span id="timer-badge" class="timer-badge">
+                        <svg class="icon-clock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path
+                                d="M9,3V1h6V3H9Zm2,11h2V8H11v6ZM8.51,21.29q-1.64-0.71-2.86-1.94T3.71,16.49T3,13T3.71,9.51T5.65,6.65Q6.88,5.43 8.51,4.71T12,4q1.55,0 2.98,0.5t2.68,1.45l1.4-1.4l1.4,1.4l-1.4,1.4Q20,8.6 20.5,10.02T21,13q0,1.85-0.71,3.49t-1.94,2.86t-2.86,1.94T12,22T8.51,21.29Zm8.44-3.34Q19,15.9 19,13T16.95,8.05T12,6T7.05,8.05T5,13t2.05,4.95T12,20t4.95-2.05ZM12,13Z"
+                                fill="currentColor" />
+                        </svg>
+                        <span id="timer-display ">04:59</span>
+                    </span>
+                </div>
 
-    <!-- progress bar -->
-    <div class="progress-track">
-      <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
-    </div>
+                <!-- progress bar -->
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+                </div>
 
-    <!-- question card -->
-    <div class="card-elevated" style="margin-top: var(--space-lg);">
-      <span id="question-topic" class="badge-dot question-topic">Space &amp; Science</span>
-      <h1 id="question-text" class="typography-headline">
-        Which planet in our solar system currently has the most confirmed moons?
-      </h1>
-    </div>
+                <!-- question card -->
+                <div class="card-elevated" style="margin-top: var(--space-lg);">
+                    <span id="question-topic" class="badge-dot question-topic">Space &amp; Science</span>
+                    <h1 id="question-text" class="typography-headline">
+                        Which planet in our solar system currently has the most confirmed moons?
+                    </h1>
+                </div>
 
-    <!-- answer options -->
-    <div id="options-list" class="options-list">
-      <button type="button" class="option-card" data-index="0">
-        <span class="option-letter">A</span>
-        <span class="option-text">Jupiter</span>
-      </button>
-      <button type="button" class="option-card" data-index="1">
-        <span class="option-letter">B</span>
-        <span class="option-text">Saturn</span>
-      </button>
-      <button type="button" class="option-card" data-index="2">
-        <span class="option-letter">C</span>
-        <span class="option-text">Uranus</span>
-      </button>
-      <button type="button" class="option-card" data-index="3">
-        <span class="option-letter">D</span>
-        <span class="option-text">Neptune</span>
-      </button>
-    </div>
+                <!-- answer options -->
+                <div id="options-list" class="options-list">
+                    <button type="button" class="option-card" data-index="0">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">Jupiter</span>
+                    </button>
+                    <button type="button" class="option-card" data-index="1">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">Saturn</span>
+                    </button>
+                    <button type="button" class="option-card" data-index="2">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">Uranus</span>
+                    </button>
+                    <button type="button" class="option-card" data-index="3">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">Neptune</span>
+                    </button>
+                </div>
 
-    <!-- nav -->
-    <div class="quiz-nav">
-      <button id="btn-prev" type="button" class="button-secondary">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M7.83,13l5.6,5.6L12,20L4,12l8-8l1.43,1.4L7.83,11H20v2H7.83Z"/>
-        </svg>
-        Previous
-      </button>
-      <button id="btn-next" type="button" class="button-primary">
-        <span id="btn-next-label">Next</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M16.18,13H4V11H16.18l-5.6-5.6L12,4l8,8l-8,8l-1.42-1.4l5.6-5.6Z"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-</section>
+                <!-- nav -->
+                <div class="quiz-nav">
+                    <button id="btn-prev" type="button" class="button-secondary">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                            <path d="M7.83,13l5.6,5.6L12,20L4,12l8-8l1.43,1.4L7.83,11H20v2H7.83Z" />
+                        </svg>
+                        Previous
+                    </button>
+                    <button id="btn-next" type="button" class="button-primary">
+                        <span id="btn-next-label">Next</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                            <path d="M16.18,13H4V11H16.18l-5.6-5.6L12,4l8,8l-8,8l-1.42-1.4l5.6-5.6Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
 
         <!-- result screen -->
-        <section id="results-screen" class="screen">
-            
+        <section id="results-screen" class="screen" >
+            <div class="container" style="display:flex; flex-direction:column; gap: var(--space-xl); ">
+
+                <!-- metric -->
+                <div class="results-hero">
+                    <div class="score-show">
+                        <span class="typography-display">70%</span>
+                        <span class="typography-badge">Score</span>
+                    </div>
+                    <h1 class="typography-headline">Nice Work!</h1>
+                    <p class="typography-body">You finished with <span>4:00</span> left on the clock</p>
+                </div>
+
+                <!-- metric card section -->
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="typography-badge">Total Questions</span>
+                        <span class="typography-display">10</span>
+                    </div>
+                    <div class="stat-card" style="background-color: var(--color-tertiary);">
+                        <span class="typography-badge">Correct</span>
+                        <span class="typography-display">7</span>
+                    </div>
+                    <div class="stat-card" style="background-color: var(--color-secondary);">
+                        <span class="typography-badge">Incorrect</span>
+                        <span class="typography-display">2</span>
+                    </div>
+                    <div class="stat-card" style="background-color: var(--color-surface-muted);">
+                        <span class="typography-badge">Unanswered</span>
+                        <span class="typography-display">1</span>
+                    </div>
+                </div>
+
+                <!-- Question Answers detail section -->
+                <div class="card-elevated">
+                    <div class="summary-header">
+                        <h2 class="typography-headline--md">Answer Summary</h2>
+                        <p class="typography-badge">10 items</p>
+                    </div>
+
+                    <!-- scrollable questions content -->
+                    <div id="answer-summary" class="scrollable-content">
+                        <div class="answer-row">
+                            <div class="answer-row__left">
+                                <span class="answer-row__icon answer-row__icon--correct">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+                                        aria-hidden="true">
+                                        <path d="M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41-1.41L9,16.17z" />
+                                    </svg>
+                                </span>
+                                <span class="answer-row__question">1. Which ocean is the deepest on Earth?</span>
+                            </div>
+                            <span class="answer-row__answer">Pacific Ocean</span>
+                        </div>
+
+                        <div class="answer-row">
+                            <div class="answer-row__left">
+                                <span class="answer-row__icon answer-row__icon--incorrect">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z" />
+                                    </svg>
+                                </span>
+                                <span class="answer-row__question">4. What does HTTP stand for on the web?</span>
+                            </div>
+                            <span class="answer-row__answer answer-row__answer--wrong">Correct: HyperText Transfer
+                                Protocol</span>
+                        </div>
+
+                        <div class="answer-row">
+                            <div class="answer-row__left">
+                                <span class="answer-row__icon answer-row__icon--unanswered">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+                                        aria-hidden="true">
+                                        <path d="M19,13H5V11H19V13Z" />
+                                    </svg>
+                                </span>
+                                <span class="answer-row__question">8. Keys on a standard full-size piano?</span>
+                            </div>
+                            <span class="answer-row__answer">Unanswered</span>
+                        </div>
+                        <div class="answer-row">
+                            <div class="answer-row__left">
+                                <span class="answer-row__icon answer-row__icon--unanswered">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+                                        aria-hidden="true">
+                                        <path d="M19,13H5V11H19V13Z" />
+                                    </svg>
+                                </span>
+                                <span class="answer-row__question">8. Keys on a standard full-size piano?</span>
+                            </div>
+                            <span class="answer-row__answer">Unanswered</span>
+                        </div>
+                        <div class="answer-row">
+                            <div class="answer-row__left">
+                                <span class="answer-row__icon answer-row__icon--unanswered">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+                                        aria-hidden="true">
+                                        <path d="M19,13H5V11H19V13Z" />
+                                    </svg>
+                                </span>
+                                <span class="answer-row__question">8. Keys on a standard full-size piano?</span>
+                            </div>
+                            <span class="answer-row__answer">Unanswered</span>
+                        </div>
+                        <!-- repeat one .answer-row per question; script.js will generate all 10 of these -->
+                    </div>
+                </div>
+
+                <!-- restart -->
+                <div class="restart-wrap">
+                    <button id="restart-button" class="button-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"
+                            fill="currentColor">
+                            <path
+                                d="M12,20q-3.35,0-5.68-2.32T4,12T6.33,6.32T12,4q1.73,0 3.3,0.71Q16.88,5.43 18,6.75V4h2v7H13V9h4.2q-0.8-1.4-2.19-2.2T12,6Q9.5,6 7.75,7.75T6,12t1.75,4.25T12,18q1.93,0 3.48-1.1T17.65,14h2.1q-0.7,2.65-2.85,4.32T12,20Z" />
+                        </svg>
+                        Restart Quiz
+                    </button>
+                </div>
+
+            </div>
         </section>
     </main>
 </body>
