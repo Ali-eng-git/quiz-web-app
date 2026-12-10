@@ -126,6 +126,19 @@ body {
   border: var(--border-thick);
   box-shadow: 3px 3px 0px var(--color-outline);
 }
+
+.badge-status__short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .badge-status__full {
+    display: none;
+  }
+  .badge-status__short {
+    display: inline;
+  }
+}
 .icon-bolt {
   width: 24px;
   height: 24px;
@@ -687,20 +700,9 @@ body {
 /* ===== 10. RESPONSIVE (mobile: 390px reference) ===== */
 @media (max-width: 600px) {
   .container {
-    padding: 16px;
+    padding: 19px;
   }
 
-  .typography-display {
-    font-size: 32px;
-    line-height: 36px;
-    letter-spacing: -0.75px;
-  }
-
-  .typography-display--lg {
-    font-size: 30px;
-    line-height: 34px;
-    letter-spacing: -0.5px;
-  }
 }
 
 @media (max-width: 770px) {

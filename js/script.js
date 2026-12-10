@@ -2,18 +2,18 @@
 
 // 1. STATE
 const state = {
-  quizQuestions: [],   // the random 10 picked for this attempt
+  quizQuestions: [], // the random 10 picked for this attempt
   currentQuestion: 0,
   answers: [],
   timeLeft: 300,
-  timerId: null
+  timerId: null,
 };
 
 // 2. DOM REFERENCES
 const screens = {
   start: document.getElementById("start-screen"),
   quiz: document.getElementById("quiz-screen"),
-  results: document.getElementById("results-screen")
+  results: document.getElementById("results-screen"),
 };
 
 const startBtn = document.getElementById("start-button");
@@ -28,10 +28,25 @@ const nextBtnLabel = document.getElementById("btn-next-label");
 const prevBtn = document.getElementById("btn-prev");
 const restartBtn = document.getElementById("restart-button");
 
-const statusBadge = document.getElementById("status-badge")
+const remarkEl = document.getElementById("results-remark");
+
+const statusBadge = document.getElementById("status-badge");
+const badgeFull = statusBadge.querySelector(".badge-status__full");
+const badgeShort = statusBadge.querySelector(".badge-status__short");
+
+const badgeText = {
+  start: { full: "Trivia Challenge", short: "Trivia" },
+  quiz: { full: "Live Round", short: "Live" },
+  results: { full: "Results", short: "Results" },
+};
+
+function updateBadge(screenName) {
+  badgeFull.textContent = badgeText[screenName].full;
+  badgeShort.textContent = badgeText[screenName].short;
+}
 
 const QUESTIONS_PER_ROUND = 2;
-const ROUND_TIME_SECONDS = 300;
+const ROUND_TIME_SECONDS = 10;
 
 // 3. HELPERS: shuffle + pick random subset (Fisher-Yates)
 function shuffleArray(array) {
@@ -49,7 +64,9 @@ function getRandomQuestions(bank, count) {
 
 // 4. SCREEN SWITCHING
 function showScreen(name) {
-  const current = Object.values(screens).find(s => !s.hidden);
+  updateBadge(name);
+
+  const current = Object.values(screens).find((s) => !s.hidden);
   const next = screens[name];
 
   if (current === next) return; // already showing it, do nothing
@@ -68,6 +85,7 @@ function showScreen(name) {
 
   function revealNext() {
     next.hidden = false;
+     window.scrollTo({ top: 0, behavior: "instant" })
     next.classList.add("screen--hidden"); // start invisible
     // force the browser to register the starting state before transitioning
     requestAnimationFrame(() => {
@@ -128,7 +146,9 @@ function selectAnswer(index) {
 
 // 6. TIMER
 function renderTimer() {
-  const minutes = Math.floor(state.timeLeft / 60).toString().padStart(2, "0");
+  const minutes = Math.floor(state.timeLeft / 60)
+    .toString()
+    .padStart(2, "0");
   const seconds = (state.timeLeft % 60).toString().padStart(2, "0");
   timerDisplay.textContent = `${minutes}:${seconds}`;
 }
@@ -161,11 +181,22 @@ function goBack() {
   }
 }
 
+function getRemark(percentage) {
+  if (percentage === 100) return "Perfect score!";
+  if (percentage >= 80) return "Excellent work!";
+  if (percentage >= 60) return "Nice work!";
+  if (percentage >= 40) return "Not bad — keep practicing!";
+  if (percentage >= 20) return "Room to grow!";
+  return "Better luck next time!";
+}
+
 // 8. SCORING + RESULTS
 function finishQuiz() {
   clearInterval(state.timerId);
 
-  let correct = 0, incorrect = 0, unanswered = 0;
+  let correct = 0,
+    incorrect = 0,
+    unanswered = 0;
   state.quizQuestions.forEach((q, i) => {
     const given = state.answers[i];
     if (given === undefined || given === null) unanswered++;
@@ -186,10 +217,13 @@ function renderResults(correct, incorrect, unanswered) {
   document.getElementById("stat-correct").textContent = correct;
   document.getElementById("stat-incorrect").textContent = incorrect;
   document.getElementById("stat-unanswered").textContent = unanswered;
-
-  const minutes = Math.floor(state.timeLeft / 60).toString().padStart(2, "0");
+  remarkEl.textContent = getRemark(percentage);
+  const minutes = Math.floor(state.timeLeft / 60)
+    .toString()
+    .padStart(2, "0");
   const seconds = (state.timeLeft % 60).toString().padStart(2, "0");
-  document.getElementById("time-remaining").textContent = `${minutes}:${seconds}`;
+  document.getElementById("time-remaining").textContent =
+    `${minutes}:${seconds}`;
 
   renderAnswerSummary();
 }
@@ -213,7 +247,8 @@ function renderAnswerSummary() {
     } else {
       status = "incorrect";
       answerLabel = `Correct: ${q.options[q.correctIndex]}`;
-      iconPath = "M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z"; // x icon
+      iconPath =
+        "M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z"; // x icon
     }
 
     const row = document.createElement("div");
@@ -237,7 +272,6 @@ function renderAnswerSummary() {
 
 // 9. RESET / START
 function startQuiz() {
-  
   state.quizQuestions = getRandomQuestions(questionBank, QUESTIONS_PER_ROUND);
   state.currentQuestion = 0;
   state.answers = [];
