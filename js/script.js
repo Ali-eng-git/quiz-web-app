@@ -290,3 +290,71 @@ restartBtn.addEventListener("click", () => {
   clearInterval(state.timerId);
   showScreen("start");
 });
+
+// ===== HIGH SCORE (localStorage) =====
+const HIGH_SCORE_KEY = "brainrush-high-score";
+
+const highScoreBadge = document.getElementById("high-score-badge");
+const highScoreValue = document.getElementById("high-score-value");
+
+function getHighScore() {
+  try {
+    const stored = localStorage.getItem(HIGH_SCORE_KEY);
+    return stored ? parseInt(stored, 10) : null;
+  } catch (err) {
+    console.warn("localStorage unavailable, high score won't persist:", err);
+    return null;
+  }
+}
+
+function setHighScore(percentage) {
+  try {
+    localStorage.setItem(HIGH_SCORE_KEY, String(percentage));
+  } catch (err) {
+    console.warn("localStorage unavailable, high score won't persist:", err);
+  }
+}
+
+function renderHighScoreBadge() {
+  const best = getHighScore();
+  if (best === null) {
+    highScoreBadge.hidden = true;
+    return;
+  }
+  highScoreValue.textContent = best;
+  highScoreBadge.hidden = false;
+}
+
+function maybeUpdateHighScore(percentage) {
+  const best = getHighScore();
+  if (best === null || percentage > best) {
+    setHighScore(percentage);
+    return true; // it's a new record
+  }
+  return false;
+}
+
+function renderResults(correct, incorrect, unanswered) {
+  const total = state.quizQuestions.length;
+  const percentage = Math.round((correct / total) * 100);
+
+  document.getElementById("score-percent").textContent = `${percentage}%`;
+  document.getElementById("stat-total").textContent = total;
+  document.getElementById("stat-correct").textContent = correct;
+  document.getElementById("stat-incorrect").textContent = incorrect;
+  document.getElementById("stat-unanswered").textContent = unanswered;
+
+  const isNewRecord = maybeUpdateHighScore(percentage); // add this
+  remarkEl.textContent = isNewRecord
+    ? "New high score! 🎉"
+    : getRemark(percentage); // modify this line
+
+  const minutes = Math.floor(state.timeLeft / 60).toString().padStart(2, "0");
+  const seconds = (state.timeLeft % 60).toString().padStart(2, "0");
+  document.getElementById("time-remaining").textContent = `${minutes}:${seconds}`;
+
+  renderAnswerSummary();
+}
+
+// at the bottom of script.js, after all function definitions
+renderHighScoreBadge();
