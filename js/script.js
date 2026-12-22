@@ -1,5 +1,3 @@
-// script.js
-
 // 1. STATE
 const state = {
   quizQuestions: [], // the random 10 picked for this attempt
@@ -45,8 +43,8 @@ function updateBadge(screenName) {
   badgeShort.textContent = badgeText[screenName].short;
 }
 
-const QUESTIONS_PER_ROUND = 2;
-const ROUND_TIME_SECONDS = 10;
+const QUESTIONS_PER_ROUND = 10;
+const ROUND_TIME_SECONDS = 300;
 
 // 3. HELPERS: shuffle + pick random subset (Fisher-Yates)
 function shuffleArray(array) {
