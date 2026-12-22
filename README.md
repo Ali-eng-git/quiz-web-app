@@ -60,7 +60,7 @@ quiz-web-app/
 
 ## Live Demo
 
-[Add your deployed URL here]
+(https://ali-eng-git.github.io/quiz-web-app/)
 
 ## Design Credits
 
