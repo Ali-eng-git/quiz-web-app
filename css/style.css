@@ -126,7 +126,22 @@ body {
   border: var(--border-thick);
   box-shadow: 3px 3px 0px var(--color-outline);
 }
-
+.badge-high-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border: var(--border-thick);
+  border-radius: var(--radius-full);
+  background: var(--color-tertiary);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label-sm);
+  box-shadow: 3px 3px 0px var(--color-outline);
+  transform: rotate(1deg);
+  font-variant-numeric: tabular-nums;
+}
 .badge-status__short {
   display: none;
 }
