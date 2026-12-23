@@ -289,6 +289,7 @@ prevBtn.addEventListener("click", goBack);
 restartBtn.addEventListener("click", () => {
   clearInterval(state.timerId);
   showScreen("start");
+  renderHighScoreBadge()
 });
 
 // ===== HIGH SCORE (localStorage) =====
