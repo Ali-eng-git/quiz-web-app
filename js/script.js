@@ -44,8 +44,8 @@ function updateBadge(screenName) {
   badgeShort.textContent = badgeText[screenName].short;
 }
 
-const QUESTIONS_PER_ROUND = 3;
-const ROUND_TIME_SECONDS = 40;
+const QUESTIONS_PER_ROUND = 10;
+const ROUND_TIME_SECONDS = 300;
 
 // 3. HELPERS: shuffle + pick random subset (Fisher-Yates)
 function shuffleArray(array) {

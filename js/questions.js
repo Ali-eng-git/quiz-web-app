@@ -1,31 +1,52 @@
 // questionBank.js
-// This is the full pool. The quiz picks a random 10 from here each attempt.
+// 200 questions across 10 categories, 20 each.
+
 const questionBank = [
-  // ---- Geography ----
-  { category: "Geography", question: "Which is the longest river in the world?", options: ["Nile", "Amazon", "Yangtze", "Mississippi"], correctIndex: 0 },
+  // ================= Geography (20) =================
+  { category: "Geography", question: "Which is the traditionally recognized longest river in the world?", options: ["Nile", "Amazon", "Yangtze", "Mississippi"], correctIndex: 0 },
   { category: "Geography", question: "Which country has the most natural lakes?", options: ["Canada", "Russia", "USA", "Finland"], correctIndex: 0 },
   { category: "Geography", question: "What is the smallest country in the world by area?", options: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], correctIndex: 1 },
-  { category: "Geography", question: "Which desert is the largest in the world?", options: ["Sahara", "Gobi", "Arabian", "Antarctic"], correctIndex: 3 },
+  { category: "Geography", question: "Which desert is the largest in the world, including polar deserts?", options: ["Sahara", "Gobi", "Arabian", "Antarctic"], correctIndex: 3 },
   { category: "Geography", question: "Mount Kilimanjaro is located in which country?", options: ["Kenya", "Tanzania", "Uganda", "Ethiopia"], correctIndex: 1 },
   { category: "Geography", question: "Which continent is the Sahara Desert located on?", options: ["Asia", "Africa", "Australia", "South America"], correctIndex: 1 },
   { category: "Geography", question: "What is the capital of Australia?", options: ["Sydney", "Melbourne", "Canberra", "Perth"], correctIndex: 2 },
   { category: "Geography", question: "Which country has the most time zones?", options: ["Russia", "USA", "France", "China"], correctIndex: 2 },
   { category: "Geography", question: "The Great Barrier Reef is located off the coast of which country?", options: ["Brazil", "Australia", "Mexico", "Philippines"], correctIndex: 1 },
   { category: "Geography", question: "Which strait separates Asia and North America?", options: ["Bering Strait", "Strait of Gibraltar", "Strait of Hormuz", "Bosphorus"], correctIndex: 0 },
+  { category: "Geography", question: "What is the capital of Japan?", options: ["Osaka", "Kyoto", "Tokyo", "Yokohama"], correctIndex: 2 },
+  { category: "Geography", question: "Which mountain range separates Europe from Asia?", options: ["Alps", "Ural Mountains", "Carpathians", "Pyrenees"], correctIndex: 1 },
+  { category: "Geography", question: "What is the largest country in the world by land area?", options: ["Canada", "China", "USA", "Russia"], correctIndex: 3 },
+  { category: "Geography", question: "Which river flows through Paris?", options: ["Rhine", "Seine", "Loire", "Rhone"], correctIndex: 1 },
+  { category: "Geography", question: "What is the capital of Canada?", options: ["Toronto", "Vancouver", "Ottawa", "Montreal"], correctIndex: 2 },
+  { category: "Geography", question: "Which African country was formerly known as Abyssinia?", options: ["Kenya", "Ethiopia", "Sudan", "Somalia"], correctIndex: 1 },
+  { category: "Geography", question: "The Amazon Rainforest is primarily located in which country?", options: ["Peru", "Colombia", "Brazil", "Venezuela"], correctIndex: 2 },
+  { category: "Geography", question: "Which sea is the saltiest large body of water that people can easily float in?", options: ["Red Sea", "Dead Sea", "Black Sea", "Caspian Sea"], correctIndex: 1 },
+  { category: "Geography", question: "What is the longest mountain range in the world?", options: ["Himalayas", "Rocky Mountains", "Andes", "Alps"], correctIndex: 2 },
+  { category: "Geography", question: "Which European country is shaped like a boot?", options: ["Spain", "Greece", "Italy", "Portugal"], correctIndex: 2 },
 
-  // ---- Pop Culture ----
+  // ================= Pop Culture (20) =================
   { category: "Pop Culture", question: "Which studio released the animated film Spirited Away?", options: ["Pixar", "Studio Ghibli", "DreamWorks", "Laika"], correctIndex: 1 },
   { category: "Pop Culture", question: "Who played Iron Man in the Marvel Cinematic Universe?", options: ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"], correctIndex: 2 },
   { category: "Pop Culture", question: "Which streaming platform produced 'Stranger Things'?", options: ["Hulu", "Netflix", "Amazon Prime", "Disney+"], correctIndex: 1 },
-  { category: "Pop Culture", question: "What is the highest-grossing film of all time (unadjusted)?", options: ["Avatar", "Avengers: Endgame", "Titanic", "Star Wars"], correctIndex: 0 },
+  { category: "Pop Culture", question: "What is the highest-grossing film of all time (unadjusted for inflation)?", options: ["Avatar", "Avengers: Endgame", "Titanic", "Star Wars"], correctIndex: 0 },
   { category: "Pop Culture", question: "Which platform popularized the short-form vertical video format?", options: ["TikTok", "Twitter", "LinkedIn", "Snapchat"], correctIndex: 0 },
   { category: "Pop Culture", question: "Who is known as the 'King of Pop'?", options: ["Elvis Presley", "Michael Jackson", "Prince", "Freddie Mercury"], correctIndex: 1 },
   { category: "Pop Culture", question: "Which fictional city does Batman protect?", options: ["Metropolis", "Gotham City", "Central City", "Star City"], correctIndex: 1 },
   { category: "Pop Culture", question: "What is the name of the coffee shop in the TV show 'Friends'?", options: ["Central Perk", "Cheers", "The Grind", "Java House"], correctIndex: 0 },
   { category: "Pop Culture", question: "Which video game franchise features a character named Link?", options: ["Final Fantasy", "The Legend of Zelda", "Pokemon", "Mario"], correctIndex: 1 },
   { category: "Pop Culture", question: "Which band released the album 'Abbey Road'?", options: ["The Rolling Stones", "The Beatles", "Pink Floyd", "Queen"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Who directed the 'Lord of the Rings' film trilogy?", options: ["James Cameron", "Peter Jackson", "Steven Spielberg", "Christopher Nolan"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Which superhero team does Iron Man belong to?", options: ["Justice League", "X-Men", "The Avengers", "Guardians of the Galaxy"], correctIndex: 2 },
+  { category: "Pop Culture", question: "What is the fictional wizarding school in Harry Potter called?", options: ["Hogwarts", "Beauxbatons", "Durmstrang", "Ilvermorny"], correctIndex: 0 },
+  { category: "Pop Culture", question: "Which singer is known for the song 'Shape of You'?", options: ["Justin Bieber", "Ed Sheeran", "Shawn Mendes", "Bruno Mars"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Which TV series is set in the fictional land of Westeros?", options: ["The Witcher", "Game of Thrones", "Vikings", "The Last Kingdom"], correctIndex: 1 },
+  { category: "Pop Culture", question: "What color is Spider-Man's suit primarily?", options: ["Blue and red", "Green and black", "Yellow and blue", "Purple and red"], correctIndex: 0 },
+  { category: "Pop Culture", question: "Which animated character is known for saying 'To infinity and beyond!'?", options: ["Woody", "Buzz Lightyear", "Mr. Incredible", "Shrek"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Which streaming service is known for the show 'The Crown'?", options: ["Hulu", "Netflix", "HBO Max", "Apple TV+"], correctIndex: 1 },
+  { category: "Pop Culture", question: "Who is the lead singer of the band Queen, who passed away in 1991?", options: ["Roger Taylor", "Brian May", "Freddie Mercury", "John Deacon"], correctIndex: 2 },
+  { category: "Pop Culture", question: "Which movie features the song 'Let It Go'?", options: ["Moana", "Frozen", "Tangled", "Encanto"], correctIndex: 1 },
 
-  // ---- Space & Science ----
+  // ================= Space & Science (20) =================
   { category: "Space & Science", question: "Which planet in our solar system currently has the most confirmed moons?", options: ["Jupiter", "Saturn", "Uranus", "Neptune"], correctIndex: 1 },
   { category: "Space & Science", question: "What gas do plants primarily absorb for photosynthesis?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correctIndex: 1 },
   { category: "Space & Science", question: "What is the closest star to Earth (besides the Sun)?", options: ["Proxima Centauri", "Sirius", "Betelgeuse", "Alpha Centauri A"], correctIndex: 0 },
@@ -36,8 +57,18 @@ const questionBank = [
   { category: "Space & Science", question: "What galaxy contains our solar system?", options: ["Andromeda", "Milky Way", "Triangulum", "Whirlpool"], correctIndex: 1 },
   { category: "Space & Science", question: "What is the boiling point of water at sea level in Celsius?", options: ["90", "100", "110", "120"], correctIndex: 1 },
   { category: "Space & Science", question: "Which element has the atomic number 1?", options: ["Helium", "Hydrogen", "Lithium", "Carbon"], correctIndex: 1 },
+  { category: "Space & Science", question: "What is the hardest naturally occurring substance on Earth?", options: ["Gold", "Quartz", "Diamond", "Titanium"], correctIndex: 2 },
+  { category: "Space & Science", question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Mercury"], correctIndex: 1 },
+  { category: "Space & Science", question: "What part of the cell is known as the 'powerhouse'?", options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi apparatus"], correctIndex: 2 },
+  { category: "Space & Science", question: "What is the speed of light approximately, in a vacuum?", options: ["300,000 km/s", "150,000 km/s", "3,000 km/s", "30,000 km/s"], correctIndex: 0 },
+  { category: "Space & Science", question: "Which gas makes up the majority of Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correctIndex: 2 },
+  { category: "Space & Science", question: "What do you call an animal with a backbone?", options: ["Invertebrate", "Vertebrate", "Mammal", "Amphibian"], correctIndex: 1 },
+  { category: "Space & Science", question: "Which scientist proposed the theory of general relativity?", options: ["Isaac Newton", "Albert Einstein", "Niels Bohr", "Galileo Galilei"], correctIndex: 1 },
+  { category: "Space & Science", question: "What is the chemical formula for water?", options: ["CO2", "H2O", "O2", "NaCl"], correctIndex: 1 },
+  { category: "Space & Science", question: "What is the process by which plants make their own food called?", options: ["Respiration", "Photosynthesis", "Transpiration", "Germination"], correctIndex: 1 },
+  { category: "Space & Science", question: "Which planet has the shortest day (fastest rotation)?", options: ["Earth", "Mars", "Jupiter", "Venus"], correctIndex: 2 },
 
-  // ---- Technology ----
+  // ================= Technology (20) =================
   { category: "Technology", question: "What does HTTP stand for on the web?", options: ["HyperText Transfer Protocol", "High Transmission Text Path", "Host Transport Terminal Port", "Hyperlink Tracking Tool"], correctIndex: 0 },
   { category: "Technology", question: "Who co-founded Apple Inc. alongside Steve Jobs?", options: ["Bill Gates", "Steve Wozniak", "Jeff Bezos", "Elon Musk"], correctIndex: 1 },
   { category: "Technology", question: "What does 'CPU' stand for?", options: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Core Processing Utility"], correctIndex: 1 },
@@ -48,9 +79,19 @@ const questionBank = [
   { category: "Technology", question: "Which markup language is used to structure web pages?", options: ["CSS", "HTML", "JSON", "SQL"], correctIndex: 1 },
   { category: "Technology", question: "What year was the first iPhone released?", options: ["2005", "2007", "2009", "2010"], correctIndex: 1 },
   { category: "Technology", question: "Which company owns the GitHub platform?", options: ["Google", "Microsoft", "Amazon", "IBM"], correctIndex: 1 },
+  { category: "Technology", question: "What does 'AI' commonly stand for in computing?", options: ["Automated Interface", "Artificial Intelligence", "Applied Informatics", "Advanced Integration"], correctIndex: 1 },
+  { category: "Technology", question: "Which language is primarily used for styling web pages?", options: ["HTML", "CSS", "Python", "Java"], correctIndex: 1 },
+  { category: "Technology", question: "What is the name of Microsoft's web browser, successor to Internet Explorer?", options: ["Chrome", "Edge", "Safari", "Opera"], correctIndex: 1 },
+  { category: "Technology", question: "What does 'Wi-Fi' commonly refer to?", options: ["A wired internet connection", "A wireless networking technology", "A type of computer processor", "A video file format"], correctIndex: 1 },
+  { category: "Technology", question: "Which company developed the Windows operating system?", options: ["Apple", "Microsoft", "IBM", "Google"], correctIndex: 1 },
+  { category: "Technology", question: "What is the term for malicious software designed to damage or disrupt a system?", options: ["Firmware", "Malware", "Shareware", "Freeware"], correctIndex: 1 },
+  { category: "Technology", question: "Which social media platform was originally called 'TheFacebook'?", options: ["Instagram", "Facebook", "Twitter", "LinkedIn"], correctIndex: 1 },
+  { category: "Technology", question: "What does 'GPU' stand for?", options: ["General Processing Unit", "Graphics Processing Unit", "Global Positioning Unit", "Game Processing Utility"], correctIndex: 1 },
+  { category: "Technology", question: "Which company created the search engine Google?", options: ["Larry Page and Sergey Brin", "Mark Zuckerberg", "Jack Dorsey", "Jeff Bezos"], correctIndex: 0 },
+  { category: "Technology", question: "What does 'IoT' stand for?", options: ["Internet of Things", "Input Output Technology", "Interface of Terminals", "Internal Operating Tool"], correctIndex: 0 },
 
-  // ---- Food & Drink ----
-  { category: "Food & Drink", question: "Which country is the origin of the pastry known as a croissant?", options: ["France", "Austria", "Belgium", "Switzerland"], correctIndex: 1 },
+  // ================= Food & Drink (20) =================
+  { category: "Food & Drink", question: "Which country is the origin of the pastry known as a croissant?", options: ["France", "Austria", "Belgium", "Switzerland"], correctIndex: 0 },
   { category: "Food & Drink", question: "Sushi originated in which country?", options: ["China", "Japan", "Korea", "Thailand"], correctIndex: 1 },
   { category: "Food & Drink", question: "What is the main ingredient in traditional hummus?", options: ["Lentils", "Chickpeas", "Black beans", "Peas"], correctIndex: 1 },
   { category: "Food & Drink", question: "Which spice is derived from the Crocus flower?", options: ["Saffron", "Turmeric", "Paprika", "Cinnamon"], correctIndex: 0 },
@@ -60,8 +101,18 @@ const questionBank = [
   { category: "Food & Drink", question: "Which fruit is used to make guacamole?", options: ["Mango", "Avocado", "Papaya", "Pineapple"], correctIndex: 1 },
   { category: "Food & Drink", question: "What is the main alcohol in a traditional Mojito?", options: ["Vodka", "Rum", "Gin", "Tequila"], correctIndex: 1 },
   { category: "Food & Drink", question: "Which country produces the most coffee in the world?", options: ["Colombia", "Vietnam", "Brazil", "Ethiopia"], correctIndex: 2 },
+  { category: "Food & Drink", question: "What type of pastry is used to make an eclair?", options: ["Puff pastry", "Choux pastry", "Phyllo dough", "Shortcrust pastry"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which country is the origin of paella?", options: ["Italy", "Spain", "Portugal", "Mexico"], correctIndex: 1 },
+  { category: "Food & Drink", question: "What is the primary flavoring in traditional pesto sauce?", options: ["Oregano", "Basil", "Thyme", "Rosemary"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which drink is made by fermenting crushed grapes?", options: ["Beer", "Wine", "Cider", "Mead"], correctIndex: 1 },
+  { category: "Food & Drink", question: "What is the main ingredient in traditional guacamole besides avocado?", options: ["Lime juice and onion", "Yogurt", "Sour cream", "Mayonnaise"], correctIndex: 0 },
+  { category: "Food & Drink", question: "Kimchi, a fermented vegetable dish, originates from which country?", options: ["Japan", "China", "Korea", "Vietnam"], correctIndex: 2 },
+  { category: "Food & Drink", question: "Which nut is used to make traditional marzipan?", options: ["Almond", "Walnut", "Cashew", "Pistachio"], correctIndex: 0 },
+  { category: "Food & Drink", question: "What is the primary grain used to brew most beer?", options: ["Wheat", "Barley", "Rice", "Oats"], correctIndex: 1 },
+  { category: "Food & Drink", question: "Which cheese is traditionally used in a classic Greek salad?", options: ["Cheddar", "Feta", "Mozzarella", "Gouda"], correctIndex: 1 },
+  { category: "Food & Drink", question: "What is the name of the Japanese rice wine?", options: ["Soju", "Sake", "Baijiu", "Shochu"], correctIndex: 1 },
 
-  // ---- History ----
+  // ================= History (20) =================
   { category: "History", question: "In which year did the Apollo 11 mission first land humans on the Moon?", options: ["1965", "1969", "1971", "1973"], correctIndex: 1 },
   { category: "History", question: "Who was the first President of the United States?", options: ["Thomas Jefferson", "George Washington", "John Adams", "Benjamin Franklin"], correctIndex: 1 },
   { category: "History", question: "The Great Wall of China was primarily built to defend against which group?", options: ["Mongol and nomadic invasions", "Roman legions", "Japanese forces", "Persian armies"], correctIndex: 0 },
@@ -72,8 +123,18 @@ const questionBank = [
   { category: "History", question: "Which empire was ruled by Julius Caesar?", options: ["Greek Empire", "Roman Empire", "Ottoman Empire", "Persian Empire"], correctIndex: 1 },
   { category: "History", question: "The Berlin Wall fell in which year?", options: ["1987", "1989", "1991", "1993"], correctIndex: 1 },
   { category: "History", question: "Which country gifted the Statue of Liberty to the United States?", options: ["United Kingdom", "France", "Spain", "Italy"], correctIndex: 1 },
+  { category: "History", question: "Who was the first female Prime Minister of the United Kingdom?", options: ["Theresa May", "Margaret Thatcher", "Liz Truss", "Angela Merkel"], correctIndex: 1 },
+  { category: "History", question: "In which year did the French Revolution begin?", options: ["1776", "1789", "1799", "1804"], correctIndex: 1 },
+  { category: "History", question: "Which war was fought between the North and South regions of the United States?", options: ["Revolutionary War", "Civil War", "War of 1812", "Spanish-American War"], correctIndex: 1 },
+  { category: "History", question: "Who was the ancient Egyptian queen known for her relationships with Julius Caesar and Mark Antony?", options: ["Nefertiti", "Cleopatra", "Hatshepsut", "Isis"], correctIndex: 1 },
+  { category: "History", question: "Which explorer is credited with reaching the Americas in 1492?", options: ["Vasco da Gama", "Christopher Columbus", "Ferdinand Magellan", "Marco Polo"], correctIndex: 1 },
+  { category: "History", question: "The Renaissance period began in which country?", options: ["France", "Italy", "Spain", "Germany"], correctIndex: 1 },
+  { category: "History", question: "Which event triggered the start of World War I in 1914?", options: ["Invasion of Poland", "Assassination of Archduke Franz Ferdinand", "Sinking of the Lusitania", "Treaty of Versailles"], correctIndex: 1 },
+  { category: "History", question: "Who was the leader of the Soviet Union during most of World War II?", options: ["Vladimir Lenin", "Joseph Stalin", "Nikita Khrushchev", "Leon Trotsky"], correctIndex: 1 },
+  { category: "History", question: "Which ancient wonder of the world was located in Alexandria?", options: ["Hanging Gardens", "Lighthouse of Alexandria", "Colossus of Rhodes", "Temple of Artemis"], correctIndex: 1 },
+  { category: "History", question: "In which century did the Industrial Revolution begin?", options: ["17th century", "18th century", "19th century", "20th century"], correctIndex: 1 },
 
-  // ---- Nature ----
+  // ================= Nature (20) =================
   { category: "Nature", question: "What is the fastest land animal in short bursts?", options: ["Pronghorn", "Cheetah", "Springbok", "Greyhound"], correctIndex: 1 },
   { category: "Nature", question: "Which is the largest mammal on Earth?", options: ["African Elephant", "Blue Whale", "Giraffe", "Hippopotamus"], correctIndex: 1 },
   { category: "Nature", question: "How many legs does a spider have?", options: ["6", "8", "10", "12"], correctIndex: 1 },
@@ -84,8 +145,18 @@ const questionBank = [
   { category: "Nature", question: "What do you call an animal that eats both plants and meat?", options: ["Herbivore", "Carnivore", "Omnivore", "Insectivore"], correctIndex: 2 },
   { category: "Nature", question: "Which reptile can regrow its tail if lost?", options: ["Snake", "Lizard", "Turtle", "Crocodile"], correctIndex: 1 },
   { category: "Nature", question: "What is the largest species of shark?", options: ["Great White", "Whale Shark", "Hammerhead", "Tiger Shark"], correctIndex: 1 },
+  { category: "Nature", question: "Which animal is known to sleep standing up?", options: ["Horse", "Dog", "Cat", "Pig"], correctIndex: 0 },
+  { category: "Nature", question: "What is a baby kangaroo called?", options: ["Cub", "Kit", "Joey", "Pup"], correctIndex: 2 },
+  { category: "Nature", question: "Which bird is the largest in the world (by mass, flightless)?", options: ["Eagle", "Ostrich", "Penguin", "Albatross"], correctIndex: 1 },
+  { category: "Nature", question: "What is the primary diet of a panda?", options: ["Fish", "Bamboo", "Insects", "Fruit"], correctIndex: 1 },
+  { category: "Nature", question: "Which sea creature has three hearts?", options: ["Shark", "Octopus", "Dolphin", "Jellyfish"], correctIndex: 1 },
+  { category: "Nature", question: "What is the only mammal capable of true flight?", options: ["Flying squirrel", "Bat", "Sugar glider", "Colugo"], correctIndex: 1 },
+  { category: "Nature", question: "Which big cat is known for having a mane?", options: ["Tiger", "Lion", "Leopard", "Jaguar"], correctIndex: 1 },
+  { category: "Nature", question: "What is the process called when a caterpillar transforms into a butterfly?", options: ["Hibernation", "Metamorphosis", "Germination", "Pollination"], correctIndex: 1 },
+  { category: "Nature", question: "Which animal is known as the 'ship of the desert'?", options: ["Horse", "Camel", "Donkey", "Llama"], correctIndex: 1 },
+  { category: "Nature", question: "What is the name for a group of fish swimming together?", options: ["Pod", "School", "Herd", "Colony"], correctIndex: 1 },
 
-  // ---- Music ----
+  // ================= Music (20) =================
   { category: "Music", question: "How many keys are on a standard full-size piano?", options: ["76", "84", "88", "92"], correctIndex: 2 },
   { category: "Music", question: "Which instrument has 6 strings traditionally?", options: ["Violin", "Guitar", "Cello", "Harp"], correctIndex: 1 },
   { category: "Music", question: "Who composed the 'Fifth Symphony' famous for its four-note opening motif?", options: ["Mozart", "Beethoven", "Bach", "Chopin"], correctIndex: 1 },
@@ -96,8 +167,18 @@ const questionBank = [
   { category: "Music", question: "Which country is credited as the birthplace of opera?", options: ["Italy", "France", "Germany", "Austria"], correctIndex: 0 },
   { category: "Music", question: "What is the term for singing without instrumental accompaniment?", options: ["A cappella", "Falsetto", "Staccato", "Legato"], correctIndex: 0 },
   { category: "Music", question: "Which decade is disco music most associated with?", options: ["1960s", "1970s", "1980s", "1990s"], correctIndex: 1 },
+  { category: "Music", question: "Which composer was deaf for much of his later career?", options: ["Mozart", "Beethoven", "Bach", "Vivaldi"], correctIndex: 1 },
+  { category: "Music", question: "What instrument is Yo-Yo Ma famous for playing?", options: ["Violin", "Piano", "Cello", "Flute"], correctIndex: 2 },
+  { category: "Music", question: "Which band is known for the album 'Dark Side of the Moon'?", options: ["Led Zeppelin", "Pink Floyd", "The Who", "Queen"], correctIndex: 1 },
+  { category: "Music", question: "What is the highest male singing voice called?", options: ["Bass", "Baritone", "Tenor", "Alto"], correctIndex: 2 },
+  { category: "Music", question: "Which musical era did Johann Sebastian Bach belong to?", options: ["Baroque", "Classical", "Romantic", "Modern"], correctIndex: 0 },
+  { category: "Music", question: "What does 'forte' mean in music notation?", options: ["Soft", "Loud", "Fast", "Slow"], correctIndex: 1 },
+  { category: "Music", question: "Which instrument is central to traditional Spanish flamenco music?", options: ["Piano", "Guitar", "Violin", "Accordion"], correctIndex: 1 },
+  { category: "Music", question: "Who is known as the 'King of Rock and Roll'?", options: ["Elvis Presley", "Chuck Berry", "Little Richard", "Buddy Holly"], correctIndex: 0 },
+  { category: "Music", question: "What type of musical scale has 12 notes, each a half step apart?", options: ["Pentatonic", "Chromatic", "Diatonic", "Major"], correctIndex: 1 },
+  { category: "Music", question: "Which orchestral instrument is known as the 'king of instruments'?", options: ["Piano", "Organ", "Violin", "Harp"], correctIndex: 1 },
 
-  // ---- Literature ----
+  // ================= Literature (20) =================
   { category: "Literature", question: "Who wrote the dystopian novel 1984?", options: ["Aldous Huxley", "Ray Bradbury", "George Orwell", "H.G. Wells"], correctIndex: 2 },
   { category: "Literature", question: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"], correctIndex: 1 },
   { category: "Literature", question: "Which novel begins with 'Call me Ishmael'?", options: ["Moby-Dick", "The Great Gatsby", "War and Peace", "Treasure Island"], correctIndex: 0 },
@@ -108,8 +189,18 @@ const questionBank = [
   { category: "Literature", question: "Which Greek poet is credited with writing 'The Odyssey'?", options: ["Sophocles", "Homer", "Euripides", "Aristotle"], correctIndex: 1 },
   { category: "Literature", question: "What is the first book in the 'A Song of Ice and Fire' series?", options: ["A Clash of Kings", "A Game of Thrones", "A Storm of Swords", "A Feast for Crows"], correctIndex: 1 },
   { category: "Literature", question: "Who wrote 'To Kill a Mockingbird'?", options: ["Harper Lee", "Truman Capote", "Flannery O'Connor", "Carson McCullers"], correctIndex: 0 },
+  { category: "Literature", question: "Who wrote 'The Great Gatsby'?", options: ["Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck", "William Faulkner"], correctIndex: 1 },
+  { category: "Literature", question: "Which novel features the character Atticus Finch?", options: ["To Kill a Mockingbird", "The Grapes of Wrath", "Of Mice and Men", "Catcher in the Rye"], correctIndex: 0 },
+  { category: "Literature", question: "Who wrote the 'Chronicles of Narnia' series?", options: ["J.R.R. Tolkien", "C.S. Lewis", "Roald Dahl", "Philip Pullman"], correctIndex: 1 },
+  { category: "Literature", question: "Which play by Shakespeare features a Danish prince seeking revenge?", options: ["Macbeth", "Hamlet", "Othello", "King Lear"], correctIndex: 1 },
+  { category: "Literature", question: "Who wrote 'Pride and Prejudice' and 'Sense and Sensibility'?", options: ["Jane Austen", "Charlotte Bronte", "Mary Shelley", "George Eliot"], correctIndex: 0 },
+  { category: "Literature", question: "Which author created the detective character Sherlock Holmes?", options: ["Agatha Christie", "Arthur Conan Doyle", "Edgar Allan Poe", "Wilkie Collins"], correctIndex: 1 },
+  { category: "Literature", question: "What is the name of the hobbit protagonist in 'The Lord of the Rings'?", options: ["Bilbo Baggins", "Frodo Baggins", "Samwise Gamgee", "Peregrin Took"], correctIndex: 1 },
+  { category: "Literature", question: "Which novel by Mary Shelley tells the story of a scientist who creates a monster?", options: ["Dracula", "Frankenstein", "The Island of Doctor Moreau", "The Strange Case of Dr. Jekyll"], correctIndex: 1 },
+  { category: "Literature", question: "Who wrote the dystopian novel 'Brave New World'?", options: ["George Orwell", "Aldous Huxley", "Ray Bradbury", "Kurt Vonnegut"], correctIndex: 1 },
+  { category: "Literature", question: "Which Russian author wrote 'War and Peace'?", options: ["Fyodor Dostoevsky", "Leo Tolstoy", "Anton Chekhov", "Ivan Turgenev"], correctIndex: 1 },
 
-  // ---- Art & Design ----
+  // ================= Art & Design (20) =================
   { category: "Art & Design", question: "Which movement is famous for thick black outlines and flat primary colors?", options: ["De Stijl", "Impressionism", "Baroque", "Romanticism"], correctIndex: 0 },
   { category: "Art & Design", question: "Who painted the Mona Lisa?", options: ["Michelangelo", "Leonardo da Vinci", "Raphael", "Donatello"], correctIndex: 1 },
   { category: "Art & Design", question: "Which art movement is Salvador Dali most associated with?", options: ["Cubism", "Surrealism", "Impressionism", "Pop Art"], correctIndex: 1 },
@@ -120,4 +211,14 @@ const questionBank = [
   { category: "Art & Design", question: "What is a color scheme using colors opposite each other on the color wheel called?", options: ["Analogous", "Complementary", "Monochromatic", "Triadic"], correctIndex: 1 },
   { category: "Art & Design", question: "Which sculptor created 'David'?", options: ["Donatello", "Michelangelo", "Bernini", "Rodin"], correctIndex: 1 },
   { category: "Art & Design", question: "Which painting technique uses thick layers of paint for texture?", options: ["Impasto", "Glazing", "Sgraffito", "Chiaroscuro"], correctIndex: 0 },
+  { category: "Art & Design", question: "Which artist painted the ceiling of the Sistine Chapel?", options: ["Raphael", "Michelangelo", "Leonardo da Vinci", "Titian"], correctIndex: 1 },
+  { category: "Art & Design", question: "What art movement is Pablo Picasso credited with co-founding?", options: ["Cubism", "Fauvism", "Futurism", "Dadaism"], correctIndex: 0 },
+  { category: "Art & Design", question: "Which Dutch painter is famous for 'Girl with a Pearl Earring'?", options: ["Rembrandt", "Johannes Vermeer", "Hieronymus Bosch", "Frans Hals"], correctIndex: 1 },
+  { category: "Art & Design", question: "What is the term for a self-portrait by an artist?", options: ["Still life", "Self-portrait", "Portrait study", "Autograph"], correctIndex: 1 },
+  { category: "Art & Design", question: "Which art movement emphasized capturing light and everyday scenes, pioneered by Monet?", options: ["Impressionism", "Expressionism", "Realism", "Romanticism"], correctIndex: 0 },
+  { category: "Art & Design", question: "What is the primary color trio used in traditional color theory?", options: ["Red, yellow, blue", "Red, green, blue", "Cyan, magenta, yellow", "Orange, purple, green"], correctIndex: 0 },
+  { category: "Art & Design", question: "Which famous sculpture depicts a man deep in thought, by Auguste Rodin?", options: ["The Kiss", "The Thinker", "David", "The Pieta"], correctIndex: 1 },
+  { category: "Art & Design", question: "What is a typeface without small decorative strokes at the end of letters called?", options: ["Serif", "Sans-serif", "Script", "Display"], correctIndex: 1 },
+  { category: "Art & Design", question: "Which Norwegian artist painted 'The Scream'?", options: ["Edvard Munch", "Gustav Klimt", "Egon Schiele", "Caspar David Friedrich"], correctIndex: 0 },
+  { category: "Art & Design", question: "What is the design principle of repeating visual elements to create unity called?", options: ["Contrast", "Repetition", "Hierarchy", "Balance"], correctIndex: 1 },
 ];
