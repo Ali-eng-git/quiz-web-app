@@ -31,6 +31,7 @@ const remarkEl = document.getElementById("results-remark");
 const statusBadge = document.getElementById("status-badge");
 const badgeFull = statusBadge.querySelector(".badge-status__full");
 const badgeShort = statusBadge.querySelector(".badge-status__short");
+const timerBadge = document.getElementById("timer-badge")
 
 const badgeText = {
   start: { full: "Trivia Challenge", short: "Trivia" },
@@ -44,7 +45,7 @@ function updateBadge(screenName) {
 }
 
 const QUESTIONS_PER_ROUND = 3;
-const ROUND_TIME_SECONDS = 300;
+const ROUND_TIME_SECONDS = 40;
 
 // 3. HELPERS: shuffle + pick random subset (Fisher-Yates)
 function shuffleArray(array) {
@@ -149,6 +150,11 @@ function renderTimer() {
     .padStart(2, "0");
   const seconds = (state.timeLeft % 60).toString().padStart(2, "0");
   timerDisplay.textContent = `${minutes}:${seconds}`;
+   if (state.timeLeft <= 30) {
+    timerBadge.classList.add("timer--urgent");
+  } else {
+    timerBadge.classList.remove("timer--urgent");
+  }
 }
 
 function startTimer() {
@@ -289,7 +295,10 @@ prevBtn.addEventListener("click", goBack);
 restartBtn.addEventListener("click", () => {
   clearInterval(state.timerId);
   showScreen("start");
-  renderHighScoreBadge()
+  const highScore = getHighScore()
+  if (highScore > 0) {
+    renderHighScoreBadge()
+  }
 });
 
 // ===== HIGH SCORE (localStorage) =====
@@ -328,11 +337,15 @@ function renderHighScoreBadge() {
 
 function maybeUpdateHighScore(percentage) {
   const best = getHighScore();
-  if (best === null || percentage > best) {
+  const isFirstScore = best === null;
+  const isImprovement = !isFirstScore && percentage > best;
+
+  if (isFirstScore || isImprovement) {
     setHighScore(percentage);
-    return true; // it's a new record
   }
-  return false;
+
+  // only call it a "new high score" worth celebrating if it's actually > 0
+  return percentage > 0 && (isFirstScore || isImprovement);
 }
 
 function renderResults(correct, incorrect, unanswered) {

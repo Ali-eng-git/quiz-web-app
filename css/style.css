@@ -142,6 +142,11 @@ body {
   transform: rotate(1deg);
   font-variant-numeric: tabular-nums;
 }
+
+.badge-high-score[hidden] {
+  display: none;
+}
+
 .badge-status__short {
   display: none;
 }
@@ -366,6 +371,13 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+.button-primary:focus-visible,
+.button-secondary:focus-visible,
+.option-card:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 3px;
+}
+
 /* ===== 7. BADGE ===== */
 .badge-numeric {
   display: inline-flex;
@@ -397,7 +409,7 @@ body {
 /* ===== 8. TIMER URGENCY STATE ===== */
 .timer--urgent {
   background: var(--color-secondary);
-  animation: pulse 1000ms infinite;
+  animation: pulse 1200ms infinite;
 }
 
 /* ===== QUIZ SCREEN TOP BAR ===== */
@@ -427,6 +439,10 @@ body {
   font-weight: 800;
   font-size: var(--fs-label-lg);
   box-shadow: var(--shadow-sm);
+}
+
+.timer-badge.timer--urgent {
+  background: var(--color-secondary);
 }
 
 .timer-badge .icon-clock {
